@@ -9,6 +9,7 @@
     formatDateTime,
     renderTeamLogoHtml,
     renderTeamLeadershipHtml,
+    bindStandingsTeamClicks,
     renderStandingsTableHtml,
     renderSportTabsHtml,
     renderGroupsAndFixturesPublicHtml,
@@ -1716,6 +1717,7 @@
     renderPlayersSection();
     renderGroupsAndFixturesSection();
     adminStandingsContainer.innerHTML = renderStandingsTableHtml(state.standings);
+    bindStandingsTeamClicks(adminStandingsContainer, () => state.teams || []);
     renderAnnouncementSportSelect();
     renderAnnouncementsList();
     renderAdminsList();

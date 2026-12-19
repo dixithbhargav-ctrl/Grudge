@@ -213,10 +213,13 @@ window.OlympusCommon = (function () {
           <tr class="${rankClass}">
             <td>${renderRankCell(row.rank)}</td>
             <td class="col-team">
-              <span class="team-inline">
-                ${renderTeamLogoHtml(row.name, row.logo_url)}
-                <span>${escapeHtml(row.name)}</span>
-              </span>
+              <button type="button" class="standings-team-btn" data-standings-team-id="${row.id}" title="View full squad for ${escapeHtml(row.name)}">
+                <span class="team-inline">
+                  ${renderTeamLogoHtml(row.name, row.logo_url)}
+                  <span class="standings-team-name">${escapeHtml(row.name)}</span>
+                </span>
+                <span class="standings-view-hint">View Squad</span>
+              </button>
             </td>
             <td>${row.played}</td>
             <td>${row.won}</td>
@@ -581,6 +584,101 @@ window.OlympusCommon = (function () {
     `;
   }
 
+  function renderTeamSquadCardBodyHtml(team) {
+    const roster = team.playing_roster || team.players || [];
+    const squadHtml =
+      roster.length === 0
+        ? '<div class="squad-cap-note" style="font-style:italic;">No playing roster members enlisted yet.</div>'
+        : `<div class="squad-list">
+            ${roster
+              .map((p, idx) => {
+                const isMarquee = p.role === 'marquee';
+                const isManager = p.role === 'manager';
+                const badge = isMarquee
+                  ? `<span title="Marquee Player (*) · Star Athlete" style="display:inline-flex; align-items:center; gap:0.2rem; color:var(--gold-bright);">${STAR_SVG}<span class="marquee-asterisk">*</span></span>`
+                  : isManager
+                  ? `<span title="Team Manager · Eligible Player" style="display:inline-flex; align-items:center; gap:0.2rem; color:var(--thunder);">${MANAGER_SVG}</span>`
+                  : '';
+                return `
+                  <div class="squad-player-pill ${isMarquee ? 'is-marquee' : ''}">
+                    <span class="team-inline">
+                      <span class="group-seed">#${idx + 1}</span>
+                      <span>${escapeHtml(p.name)}</span>
+                    </span>
+                    ${badge}
+                  </div>
+                `;
+              })
+              .join('')}
+          </div>`;
+
+    return `
+      <div class="team-squad-header">
+        <span class="team-inline">
+          ${renderTeamLogoHtml(team.name, team.logo_url, true)}
+          <h3 class="team-squad-title">${escapeHtml(team.name)}</h3>
+        </span>
+        <span class="sport-badge">${roster.length} / 14 Playing</span>
+      </div>
+      ${renderTeamLeadershipHtml(team)}
+      <div>
+        <div class="role-label" style="margin-bottom:0.45rem;">Playing Roster (Manager + Marquee * + 12 Squad · Owner Excluded)</div>
+        ${squadHtml}
+      </div>
+    `;
+  }
+
+  let modalBackdropEl = null;
+
+  function closeTeamRosterModal() {
+    if (modalBackdropEl) {
+      modalBackdropEl.classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+  }
+
+  function openTeamRosterModal(team) {
+    if (!team) return;
+    if (!modalBackdropEl) {
+      modalBackdropEl = document.createElement('div');
+      modalBackdropEl.className = 'olympus-modal-backdrop hidden';
+      modalBackdropEl.setAttribute('role', 'dialog');
+      modalBackdropEl.setAttribute('aria-modal', 'true');
+      modalBackdropEl.innerHTML = `
+        <div class="tablet olympus-modal-card">
+          <button type="button" class="olympus-modal-close" aria-label="Close">&times;</button>
+          <div class="olympus-modal-body team-squad-card"></div>
+        </div>
+      `;
+      document.body.appendChild(modalBackdropEl);
+
+      modalBackdropEl.addEventListener('click', (e) => {
+        if (e.target === modalBackdropEl) closeTeamRosterModal();
+      });
+      modalBackdropEl.querySelector('.olympus-modal-close').addEventListener('click', closeTeamRosterModal);
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeTeamRosterModal();
+      });
+    }
+
+    const body = modalBackdropEl.querySelector('.olympus-modal-body');
+    body.innerHTML = renderTeamSquadCardBodyHtml(team);
+    modalBackdropEl.classList.remove('hidden');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function bindStandingsTeamClicks(containerEl, getTeamsFn) {
+    if (!containerEl) return;
+    containerEl.querySelectorAll('[data-standings-team-id]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const teamId = Number(btn.dataset.standingsTeamId);
+        const teams = typeof getTeamsFn === 'function' ? getTeamsFn() : [];
+        const team = teams.find((t) => t.id === teamId);
+        if (team) openTeamRosterModal(team);
+      });
+    });
+  }
+
   return {
     SPORTS,
     STAGE_ORDER,
@@ -591,6 +689,9 @@ window.OlympusCommon = (function () {
     formatDateTime,
     renderTeamLogoHtml,
     renderTeamLeadershipHtml,
+    renderTeamSquadCardBodyHtml,
+    openTeamRosterModal,
+    bindStandingsTeamClicks,
     renderBadmintonTieDetailsHtml,
     renderSportDataDetailsHtml,
     renderStandingsTableHtml,

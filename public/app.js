@@ -9,6 +9,8 @@
     formatDateTime,
     renderTeamLogoHtml,
     renderTeamLeadershipHtml,
+    renderTeamSquadCardBodyHtml,
+    bindStandingsTeamClicks,
     renderBadmintonTieDetailsHtml,
     renderSportDataDetailsHtml,
     renderStandingsTableHtml,
@@ -324,51 +326,7 @@
     }
 
     const cardsHtml = teams
-      .map((t) => {
-        const roster = t.playing_roster || t.players || [];
-        const squadHtml =
-          roster.length === 0
-            ? '<div class="squad-cap-note" style="font-style:italic;">No playing roster members enlisted yet.</div>'
-            : `<div class="squad-list">
-                ${roster
-                  .map((p, idx) => {
-                    const isMarquee = p.role === 'marquee';
-                    const isManager = p.role === 'manager';
-                    const badge = isMarquee
-                      ? `<span title="Marquee Player (*) · Star Athlete" style="display:inline-flex; align-items:center; gap:0.2rem; color:var(--gold-bright);">${STAR_SVG}<span class="marquee-asterisk">*</span></span>`
-                      : isManager
-                      ? `<span title="Team Manager · Eligible Player" style="display:inline-flex; align-items:center; gap:0.2rem; color:var(--thunder);">${MANAGER_SVG}</span>`
-                      : '';
-                    return `
-                      <div class="squad-player-pill ${isMarquee ? 'is-marquee' : ''}">
-                        <span class="team-inline">
-                          <span class="group-seed">#${idx + 1}</span>
-                          <span>${escapeHtml(p.name)}</span>
-                        </span>
-                        ${badge}
-                      </div>
-                    `;
-                  })
-                  .join('')}
-              </div>`;
-
-        return `
-          <article class="tablet team-squad-card">
-            <div class="team-squad-header">
-              <span class="team-inline">
-                ${renderTeamLogoHtml(t.name, t.logo_url, true)}
-                <h3 class="team-squad-title">${escapeHtml(t.name)}</h3>
-              </span>
-              <span class="sport-badge">${roster.length} / 14 Playing</span>
-            </div>
-            ${renderTeamLeadershipHtml(t)}
-            <div>
-              <div class="role-label" style="margin-bottom:0.45rem;">Playing Roster (Manager + Marquee * + 12 Squad · Owner Excluded)</div>
-              ${squadHtml}
-            </div>
-          </article>
-        `;
-      })
+      .map((t) => `<article class="tablet team-squad-card">${renderTeamSquadCardBodyHtml(t)}</article>`)
       .join('');
 
     teamsContainerEl.innerHTML = `<div class="teams-squad-grid">${cardsHtml}</div>`;
@@ -388,6 +346,7 @@
       renderAnnouncementTabs(data.announcements || [], data.sports || SPORTS);
       renderAnnouncements(data.announcements || []);
       standingsContainerEl.innerHTML = renderStandingsTableHtml(data.standings);
+      bindStandingsTeamClicks(standingsContainerEl, () => (latestData && latestData.teams) || []);
       renderFixturesSection(data);
       renderMatches(data.matches);
       renderTeams(data.teams || []);
