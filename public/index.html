@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GRUDGE '27</title>
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230a0d1a'/%3E%3Cpath d='M36 6L14 36h16l-4 22 24-30H34z' fill='%23f5d76e' stroke='%234aa3ff' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E"
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cinzel:wght@500;700;800&family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-clouds" aria-hidden="true"></div>
+    <div class="hero-lightning" aria-hidden="true"></div>
+
+    <!-- Left Greek Column Silhouette -->
+    <svg class="hero-column hero-column--left" viewBox="0 0 64 260" fill="currentColor" aria-hidden="true">
+      <rect x="6" y="4" width="52" height="10" rx="2" />
+      <rect x="10" y="14" width="44" height="8" rx="1" />
+      <rect x="14" y="22" width="36" height="214" />
+      <rect x="19" y="26" width="4" height="206" fill="#0a0d1a" opacity="0.45" />
+      <rect x="27" y="26" width="4" height="206" fill="#0a0d1a" opacity="0.45" />
+      <rect x="35" y="26" width="4" height="206" fill="#0a0d1a" opacity="0.45" />
+      <rect x="43" y="26" width="4" height="206" fill="#0a0d1a" opacity="0.45" />
+      <rect x="8" y="236" width="48" height="10" rx="1" />
+      <rect x="4" y="246" width="56" height="14" rx="2" />
+    </svg>
+
+    <!-- Right Greek Column Silhouette -->
+    <svg class="hero-column hero-column--right" viewBox="0 0 64 260" fill="currentColor" aria-hidden="true">
+      <rect x="6" y="4" width="52" height="10" rx="2" />
+      <rect x="10" y="14" width="44" height="8" rx="1" />
+      <rect x="14" y="22" width="36" height="214" />
+      <rect x="19" y="26" width="4" height="206" fill="#0a0d1a" opacity="0.45" />
+      <rect x="27" y="26" width="4" height="206" fill="#0a0d1a" opacity="0.45" />
+      <rect x="35" y="26" width="4" height="206" fill="#0a0d1a" opacity="0.45" />
+      <rect x="43" y="26" width="4" height="206" fill="#0a0d1a" opacity="0.45" />
+      <rect x="8" y="236" width="48" height="10" rx="1" />
+      <rect x="4" y="246" width="56" height="14" rx="2" />
+    </svg>
+
+    <div class="hero-topbar">
+      <span class="hero-badge">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M13 2L4 14h7l-1 8 10-12h-7z" />
+        </svg>
+        Clash of Olympus
+      </span>
+      <a href="/admin.html" class="admin-nav-link">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M12 2l8 4v6c0 5.5-3.4 9.5-8 11-4.6-1.5-8-5.5-8-11V6l8-4z"/>
+        </svg>
+        <span>Admin</span>
+      </a>
+    </div>
+
+    <div class="hero-center">
+      <svg class="temple-pediment" viewBox="0 0 360 54" fill="none" aria-hidden="true">
+        <polygon points="180,4 352,40 8,40" fill="rgba(212,175,55,0.08)" stroke="#d4af37" stroke-width="2" />
+        <polygon points="180,12 316,35 44,35" fill="none" stroke="rgba(245,215,110,0.45)" stroke-width="1" />
+        <rect x="4" y="42" width="352" height="5" fill="#d4af37" opacity="0.85" />
+        <rect x="16" y="49" width="328" height="2" fill="rgba(212,175,55,0.45)" />
+      </svg>
+
+      <div class="hero-bolt" aria-hidden="true">
+        <svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M13.5 1.5L4.5 14h6.5l-1.5 8.5L19.5 10H13z" />
+        </svg>
+      </div>
+
+      <h1 class="hero-title">GRUDGE '27</h1>
+      <p id="hero-subtitle" class="hero-subtitle">Where Legends Clash</p>
+
+      <div class="hero-meta">
+        <span class="live-dot" aria-hidden="true"></span>
+        <span id="refresh-status">Live Pantheon Feed · Updates every 15s</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- ANNOUNCEMENTS (7 SPORT PORTIONS) -->
+    <section class="section" aria-labelledby="heading-announcements">
+      <div class="section-header">
+        <span class="section-icon" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M19 20H7a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v12"/>
+            <path d="M17 4a2 2 0 0 1 4 0v13a2 2 0 0 1-2 2"/>
+            <path d="M11 8l-2 4h3l-1 4 3-4h-3z" fill="currentColor" stroke="none"/>
+          </svg>
+        </span>
+        <h2 id="heading-announcements" class="section-title">Decrees from Olympus</h2>
+      </div>
+      <div class="greek-key-divider" aria-hidden="true"></div>
+      <div id="announcement-sport-tabs" class="sport-tabs" role="tablist" aria-label="Announcement Sports"></div>
+      <div id="announcements-list" class="announcements-list">
+        <div class="tablet empty-state">Awaiting decrees from Mount Olympus...</div>
+      </div>
+    </section>
+
+    <!-- POINTS TABLE -->
+    <section class="section" aria-labelledby="heading-standings">
+      <div class="section-header">
+        <span class="section-icon" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M5 17c-2-2.8-2.4-6.4-1-9.6 1.1 1.4 2 2.9 2.3 4.6.5-2 .3-4.1-.7-5.9 2 .8 3.5 2.4 4.1 4.4.4-1.7.1-3.5-.8-5 1.8.8 3.1 2.5 3.4 4.5.3-2 1.6-3.7 3.4-4.5-.9 1.5-1.2 3.3-.8 5 .6-2 2.1-3.6 4.1-4.4-1 1.8-1.2 3.9-.7 5.9.3-1.7 1.2-3.2 2.3-4.6 1.4 3.2 1 6.8-1 9.6-1.4 1.9-3.6 3.1-6 3.4v1.6h3v2H8v-2h3v-1.6c-2.4-.3-4.6-1.5-6-3.4z"/>
+          </svg>
+        </span>
+        <h2 id="heading-standings" class="section-title">The Pantheon Rankings</h2>
+      </div>
+      <div class="greek-key-divider" aria-hidden="true"></div>
+      <div id="standings-container">
+        <div class="tablet empty-state">Loading rankings...</div>
+      </div>
+      <p class="rule-note">Victory = 2 pts (3 pts for Final in Badminton, Volleyball, Cricket, Tug of War, Basketball &amp; Football) · Relay: Group Winner 4 / Runner-up 2, Final Winner 3 / Runner-up 2 · Draw = 1 pt · Defeat = 0</p>
+    </section>
+
+    <!-- GROUPS & FIXTURES (7 SPORT TABS) -->
+    <section class="section" aria-labelledby="heading-fixtures">
+      <div class="section-header">
+        <span class="section-icon" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M4 5h6v6H4zM14 5h6v6h-6zM9 13h6v6H9z" />
+            <path d="M10 8h4M12 11v2" />
+          </svg>
+        </span>
+        <h2 id="heading-fixtures" class="section-title">Groups &amp; Fixtures</h2>
+      </div>
+      <div class="greek-key-divider" aria-hidden="true"></div>
+      <div id="fixture-sport-tabs" class="sport-tabs" role="tablist" aria-label="Fixture Sports"></div>
+      <div id="fixtures-container">
+        <div class="tablet empty-state">Loading groups and fixtures...</div>
+      </div>
+    </section>
+
+    <!-- MATCHES -->
+    <section class="section" aria-labelledby="heading-matches">
+      <div class="section-header">
+        <span class="section-icon" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14.5 17.5L3 6V3h3l11.5 11.5"/>
+            <path d="M13 19l6-6"/>
+            <path d="M16 16l4 4"/>
+            <path d="M9.5 17.5L21 6V3h-3L6.5 14.5"/>
+            <path d="M11 19l-6-6"/>
+            <path d="M8 16l-4 4"/>
+          </svg>
+        </span>
+        <h2 id="heading-matches" class="section-title">Battles</h2>
+      </div>
+      <div class="greek-key-divider" aria-hidden="true"></div>
+      <div id="matches-container">
+        <div class="tablet empty-state">Loading battles...</div>
+      </div>
+    </section>
+
+    <!-- TEAMS & SQUADS -->
+    <section class="section" aria-labelledby="heading-teams">
+      <div class="section-header">
+        <span class="section-icon" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 2l8 4v6c0 5.5-3.4 9.5-8 11-4.6-1.5-8-5.5-8-11V6l8-4z"/>
+          </svg>
+        </span>
+        <h2 id="heading-teams" class="section-title">Houses &amp; Squads</h2>
+      </div>
+      <div class="greek-key-divider" aria-hidden="true"></div>
+      <div id="teams-container">
+        <div class="tablet empty-state">Loading squads...</div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="#d4af37" aria-hidden="true">
+      <path d="M5 17c-2-2.8-2.4-6.4-1-9.6 1.1 1.4 2 2.9 2.3 4.6.5-2 .3-4.1-.7-5.9 2 .8 3.5 2.4 4.1 4.4.4-1.7.1-3.5-.8-5 1.8.8 3.1 2.5 3.4 4.5.3-2 1.6-3.7 3.4-4.5-.9 1.5-1.2 3.3-.8 5 .6-2 2.1-3.6 4.1-4.4-1 1.8-1.2 3.9-.7 5.9.3-1.7 1.2-3.2 2.3-4.6 1.4 3.2 1 6.8-1 9.6-1.4 1.9-3.6 3.1-6 3.4v1.6h3v2H8v-2h3v-1.6c-2.4-.3-4.6-1.5-6-3.4z"/>
+    </svg>
+    <span>GRUDGE '27 · May the gods favour the bold.</span>
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="#d4af37" aria-hidden="true">
+      <path d="M5 17c-2-2.8-2.4-6.4-1-9.6 1.1 1.4 2 2.9 2.3 4.6.5-2 .3-4.1-.7-5.9 2 .8 3.5 2.4 4.1 4.4.4-1.7.1-3.5-.8-5 1.8.8 3.1 2.5 3.4 4.5.3-2 1.6-3.7 3.4-4.5-.9 1.5-1.2 3.3-.8 5 .6-2 2.1-3.6 4.1-4.4-1 1.8-1.2 3.9-.7 5.9.3-1.7 1.2-3.2 2.3-4.6 1.4 3.2 1 6.8-1 9.6-1.4 1.9-3.6 3.1-6 3.4v1.6h3v2H8v-2h3v-1.6c-2.4-.3-4.6-1.5-6-3.4z"/>
+    </svg>
+  </footer>
+
+  <script src="/common.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>

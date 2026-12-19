@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GRUDGE '27 · Admin</title>
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230a0d1a'/%3E%3Cpath d='M36 6L14 36h16l-4 22 24-30H34z' fill='%23f5d76e' stroke='%234aa3ff' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E"
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cinzel:wght@500;700;800&family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <header class="hero hero--calm">
+    <div class="hero-topbar">
+      <span class="hero-badge">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M13 2L4 14h7l-1 8 10-12h-7z" />
+        </svg>
+        Admin Sanctum
+      </span>
+      <a href="/" class="admin-nav-link">Public Viewer</a>
+    </div>
+
+    <div class="hero-center">
+      <h1 class="hero-title">GRUDGE '27</h1>
+      <p class="hero-subtitle">Council of Olympus</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Global feedback banner -->
+    <div id="global-alert" class="alert hidden" role="status"></div>
+
+    <!-- AUTH SCREEN: SETUP FIRST ADMIN -->
+    <section id="setup-view" class="auth-wrapper tablet hidden">
+      <h2 class="auth-title">Forge First Admin</h2>
+      <p class="auth-desc">
+        No guardians exist yet. Create the first administrator account to command GRUDGE '27.
+      </p>
+      <div id="setup-error" class="alert alert--error hidden"></div>
+      <form id="setup-form" class="form-grid">
+        <div class="field">
+          <label for="setup-username">Username (min 3 chars)</label>
+          <input id="setup-username" class="input" type="text" minlength="3" maxlength="40" required autocomplete="username" />
+        </div>
+        <div class="field">
+          <label for="setup-password">Password (min 8 chars)</label>
+          <input id="setup-password" class="input" type="password" minlength="8" maxlength="128" required autocomplete="new-password" />
+        </div>
+        <button type="submit" class="btn btn--gold">Ascend as First Admin</button>
+      </form>
+    </section>
+
+    <!-- AUTH SCREEN: LOGIN -->
+    <section id="login-view" class="auth-wrapper tablet hidden">
+      <h2 class="auth-title">Admin Sign In</h2>
+      <p class="auth-desc">
+        Enter your credentials to manage battles, teams, groups, fixtures, and decrees.
+      </p>
+      <div id="login-error" class="alert alert--error hidden"></div>
+      <form id="login-form" class="form-grid">
+        <div class="field">
+          <label for="login-username">Username</label>
+          <input id="login-username" class="input" type="text" required autocomplete="username" />
+        </div>
+        <div class="field">
+          <label for="login-password">Password</label>
+          <input id="login-password" class="input" type="password" required autocomplete="current-password" />
+        </div>
+        <button type="submit" class="btn btn--gold">Enter Sanctum</button>
+      </form>
+    </section>
+
+    <!-- ADMIN DASHBOARD -->
+    <section id="dashboard-view" class="hidden">
+      <div class="tablet admin-bar">
+        <div class="admin-identity">
+          <span>Signed in as <strong id="current-admin-name"></strong></span>
+        </div>
+        <div class="admin-item-actions">
+          <a href="/" class="btn btn--ghost btn--sm">View Public Page</a>
+          <button id="logout-btn" type="button" class="btn btn--danger btn--sm">Logout</button>
+        </div>
+      </div>
+
+      <nav class="tabs-nav" aria-label="Admin Sections">
+        <button type="button" class="tab-btn is-active" data-tab="teams" style="display:inline-flex; align-items:center; gap:0.45rem;">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2l8 4v6c0 5.5-3.4 9.5-8 11-4.6-1.5-8-5.5-8-11V6l8-4z"/></svg>
+          <span>Teams</span>
+        </button>
+        <button type="button" class="tab-btn" data-tab="players" style="display:inline-flex; align-items:center; gap:0.45rem;">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          <span>Players</span>
+        </button>
+        <button type="button" class="tab-btn" data-tab="fixtures" style="display:inline-flex; align-items:center; gap:0.45rem;">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 5h6v6H4zM14 5h6v6h-6zM9 13h6v6H9z"/><path d="M10 8h4M12 11v2"/></svg>
+          <span>Groups &amp; Fixtures</span>
+        </button>
+        <button type="button" class="tab-btn" data-tab="standings" style="display:inline-flex; align-items:center; gap:0.45rem;">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 17c-2-2.8-2.4-6.4-1-9.6 1.1 1.4 2 2.9 2.3 4.6.5-2 .3-4.1-.7-5.9 2 .8 3.5 2.4 4.1 4.4.4-1.7.1-3.5-.8-5 1.8.8 3.1 2.5 3.4 4.5.3-2 1.6-3.7 3.4-4.5-.9 1.5-1.2 3.3-.8 5 .6-2 2.1-3.6 4.1-4.4-1 1.8-1.2 3.9-.7 5.9.3-1.7 1.2-3.2 2.3-4.6 1.4 3.2 1 6.8-1 9.6-1.4 1.9-3.6 3.1-6 3.4v1.6h3v2H8v-2h3v-1.6c-2.4-.3-4.6-1.5-6-3.4z"/></svg>
+          <span>Points Table</span>
+        </button>
+        <button type="button" class="tab-btn" data-tab="announcements" style="display:inline-flex; align-items:center; gap:0.45rem;">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 10-12h-7z"/></svg>
+          <span>Announcements</span>
+        </button>
+        <button type="button" class="tab-btn" data-tab="settings" style="display:inline-flex; align-items:center; gap:0.45rem;">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 21h18M5 21V9M9 21V9M15 21V9M19 21V9M2 9l10-6 10 6z"/></svg>
+          <span>Admins &amp; Settings</span>
+        </button>
+      </nav>
+
+      <!-- TAB: TEAMS (WITH LOGOS, OWNER, MANAGER, MARQUEE) -->
+      <div id="tab-teams" class="tab-panel admin-stack">
+        <div class="tablet">
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:0.5rem; margin-bottom:0.35rem;">
+            <h2 class="auth-title" style="margin:0;">Enlist Team</h2>
+            <span id="team-cap-counter" class="sport-badge">0 / 8 Teams</span>
+          </div>
+          <p class="auth-desc">GRUDGE '27 is capped at 8 teams. Owner is separate from Team Manager and Marquee Player (*) and is not part of the 14-player playing squad.</p>
+          <form id="team-form" class="form-grid">
+            <div class="form-row-2">
+              <div class="field">
+                <label for="team-name-input">Team Name</label>
+                <input id="team-name-input" class="input" type="text" maxlength="60" placeholder="e.g. Titans of Sparta" required />
+              </div>
+              <div class="field">
+                <label for="team-logo-input">Team Logo (PNG, JPG, WebP, GIF)</label>
+                <input id="team-logo-input" class="input" type="file" accept="image/png,image/jpeg,image/webp,image/gif" />
+              </div>
+            </div>
+            <div class="form-row-3">
+              <div class="field">
+                <label for="team-owner-input">Owner (Non-Playing)</label>
+                <input id="team-owner-input" class="input" type="text" maxlength="60" placeholder="e.g. King Leonidas" />
+              </div>
+              <div class="field">
+                <label for="team-manager-input">Team Manager</label>
+                <input id="team-manager-input" class="input" type="text" maxlength="60" placeholder="e.g. Lysander" />
+              </div>
+              <div class="field">
+                <label for="team-marquee-input">Marquee Player (*) · Star Athlete</label>
+                <input id="team-marquee-input" class="input" type="text" maxlength="60" placeholder="e.g. Achilles *" />
+              </div>
+            </div>
+            <div>
+              <button type="submit" class="btn btn--gold">Add Team</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="tablet">
+          <h3 class="auth-title">Registered Teams</h3>
+          <div id="admin-teams-list" class="admin-list"></div>
+        </div>
+      </div>
+
+      <!-- TAB: PLAYERS (ADMIN-ONLY, 12 ADDED + MANAGER + MARQUEE * = 14 PLAYING ROSTER) -->
+      <div id="tab-players" class="tab-panel admin-stack hidden">
+        <div class="tablet">
+          <h2 class="auth-title">Team Playing Roster (Max 14 Total)</h2>
+          <p class="auth-desc">
+            Admin-only roster management. <strong>Team Manager</strong> and <strong>Marquee Player (*)</strong> are eligible to play and are automatically included in the Playing Roster, so up to <strong>12 additional players</strong> can be added per team. <strong>Owners</strong> are non-playing and excluded.
+          </p>
+          <div class="field" style="margin-bottom:1rem;">
+            <label for="player-team-select">Select Team</label>
+            <select id="player-team-select" class="select"></select>
+          </div>
+          <div id="player-team-summary"></div>
+        </div>
+
+        <div class="tablet">
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:0.5rem; margin-bottom:0.85rem;">
+            <h3 class="auth-title" style="margin:0;">Add Player to Squad</h3>
+            <span id="player-squad-counter" class="sport-badge">0 / 12 Added Players</span>
+          </div>
+          <form id="player-form" class="form-grid">
+            <div class="field">
+              <label for="player-name-input">Player Name</label>
+              <input id="player-name-input" class="input" type="text" maxlength="60" placeholder="e.g. Hector of Troy" required />
+            </div>
+            <div>
+              <button id="player-submit-btn" type="submit" class="btn btn--gold">Add Player</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="tablet">
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:0.5rem; margin-bottom:0.85rem;">
+            <h3 class="auth-title" style="margin:0;">Playing Roster</h3>
+            <span id="playing-roster-counter" class="sport-badge">0 / 14 Playing Roster</span>
+          </div>
+          <div id="admin-players-list" class="admin-list"></div>
+        </div>
+      </div>
+
+      <!-- TAB: GROUPS A & B + FIXTURES TABLE (7 SPORTS) -->
+      <div id="tab-fixtures" class="tab-panel admin-stack hidden">
+        <div class="tablet">
+          <h2 class="auth-title">Select Sport Arena</h2>
+          <p class="auth-desc">Assign teams to Group A &amp; Group B and build advancing fixtures for each of the 7 sports.</p>
+          <div id="admin-fixture-sport-tabs" class="sport-tabs"></div>
+        </div>
+
+        <!-- Group A & B Assignment -->
+        <div class="groups-grid">
+          <div class="tablet">
+            <h3 class="group-panel-title">
+              <span>Group A — <span class="active-fixture-sport-label">Basketball</span></span>
+            </h3>
+            <form id="group-a-form" class="form-grid" style="margin-bottom:0.85rem;">
+              <div class="form-row-2">
+                <select id="group-a-team-select" class="select" required></select>
+                <button type="submit" class="btn btn--gold btn--sm">Add to Group A</button>
+              </div>
+            </form>
+            <div id="admin-group-a-list" class="admin-list"></div>
+          </div>
+
+          <div class="tablet">
+            <h3 class="group-panel-title">
+              <span>Group B — <span class="active-fixture-sport-label">Basketball</span></span>
+            </h3>
+            <form id="group-b-form" class="form-grid" style="margin-bottom:0.85rem;">
+              <div class="form-row-2">
+                <select id="group-b-team-select" class="select" required></select>
+                <button type="submit" class="btn btn--gold btn--sm">Add to Group B</button>
+              </div>
+            </form>
+            <div id="admin-group-b-list" class="admin-list"></div>
+          </div>
+        </div>
+
+        <!-- Create / Edit Fixture Match -->
+        <div class="tablet">
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:0.75rem; margin-bottom:0.85rem;">
+            <h2 id="fixture-form-title" class="auth-title" style="margin:0;">
+              Create Fixture (<span class="active-fixture-sport-label">Basketball</span>)
+            </h2>
+            <div class="admin-item-actions">
+              <button id="gen-group-fixtures-btn" type="button" class="btn btn--ghost btn--sm">Generate Group A &amp; B Fixtures</button>
+              <button id="gen-knockout-btn" type="button" class="btn btn--ghost btn--sm">Generate Knockout (SF &#8594; Final)</button>
+            </div>
+          </div>
+
+          <form id="fixture-form" class="form-grid">
+            <input type="hidden" id="fixture-edit-id" value="" />
+            <div class="form-row-2">
+              <div class="field">
+                <label for="fixture-stage">Stage</label>
+                <select id="fixture-stage" class="select" required>
+                  <option value="group_a">Group A</option>
+                  <option value="group_b">Group B</option>
+                  <option value="quarterfinal">Quarter-Finals</option>
+                  <option value="semifinal">Semi-Finals</option>
+                  <option value="final">Final</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="fixture-label">Match Label (Optional)</label>
+                <input id="fixture-label" class="input" type="text" maxlength="60" placeholder="e.g. Semi-Final 1" />
+              </div>
+            </div>
+
+            <div id="generic-team-pair-fields" class="form-row-2">
+              <div class="field">
+                <label for="fixture-team-a">Team A (or TBD)</label>
+                <select id="fixture-team-a" class="select"></select>
+              </div>
+              <div class="field">
+                <label for="fixture-team-b">Team B (or TBD)</label>
+                <select id="fixture-team-b" class="select"></select>
+              </div>
+            </div>
+
+            <div id="generic-score-fields" class="form-row-3">
+              <div class="field">
+                <label for="fixture-status">Status</label>
+                <select id="fixture-status" class="select" required>
+                  <option value="upcoming">Upcoming</option>
+                  <option value="completed">Completed</option>
+                </select>
+              </div>
+              <div class="field" id="fixture-score-a-wrap">
+                <label for="fixture-score-a">Team A Score</label>
+                <input id="fixture-score-a" class="input" type="number" min="0" step="1" placeholder="0" disabled />
+              </div>
+              <div class="field" id="fixture-score-b-wrap">
+                <label for="fixture-score-b">Team B Score</label>
+                <input id="fixture-score-b" class="input" type="number" min="0" step="1" placeholder="0" disabled />
+              </div>
+            </div>
+
+            <div id="badminton-tie-panel" class="badminton-admin-panel hidden"></div>
+            <div id="sport-specific-panel" class="badminton-admin-panel hidden"></div>
+
+            <div class="form-row-3">
+              <div class="field" id="fixture-winner-wrap">
+                <label for="fixture-winner">Winner (Auto by score, or Draw)</label>
+                <select id="fixture-winner" class="select" disabled>
+                  <option value="">-- Auto by score / Draw --</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="fixture-next-id">Advances Winner To (Optional)</label>
+                <select id="fixture-next-id" class="select"></select>
+              </div>
+              <div class="field">
+                <label for="fixture-next-slot">Target Slot</label>
+                <select id="fixture-next-slot" class="select">
+                  <option value="a">Team A Slot</option>
+                  <option value="b">Team B Slot</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="fixture-time">Date &amp; Time (Optional)</label>
+              <input id="fixture-time" class="input" type="datetime-local" />
+            </div>
+
+            <div class="admin-item-actions">
+              <button type="submit" class="btn btn--gold">Save Fixture</button>
+              <button id="fixture-cancel-btn" type="button" class="btn btn--ghost hidden">Cancel Edit</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Fixtures Management List & Progression Board -->
+        <div class="tablet">
+          <h3 class="auth-title">Fixtures Progression (<span class="active-fixture-sport-label">Basketball</span>)</h3>
+          <div id="admin-fixtures-board" style="margin-bottom:1.25rem;"></div>
+          <h4 class="auth-title" style="font-size:1rem;">Manage Fixture Matches</h4>
+          <div id="admin-fixtures-list" class="admin-list"></div>
+        </div>
+      </div>
+
+      <!-- TAB: POINTS TABLE (LIVE PREVIEW) -->
+      <div id="tab-standings" class="tab-panel admin-stack hidden">
+        <div class="tablet">
+          <h2 class="auth-title">The Pantheon Rankings (Live Preview)</h2>
+          <p class="auth-desc">Automatically recalculated whenever battles are added, edited, or removed.</p>
+          <div id="admin-standings-container"></div>
+          <p class="rule-note">Victory = 2 pts (3 pts for Final in Badminton, Volleyball, Cricket, Tug of War, Basketball &amp; Football) · Relay: Group Winner 4 / Runner-up 2, Final Winner 3 / Runner-up 2 · Draw = 1 pt · Defeat = 0</p>
+        </div>
+      </div>
+
+      <!-- TAB: ANNOUNCEMENTS (7 SPORTS) -->
+      <div id="tab-announcements" class="tab-panel admin-stack hidden">
+        <div class="tablet">
+          <h2 class="auth-title">Proclaim Decree</h2>
+          <p class="auth-desc">Select a sport portion and provide text, a video (<span id="max-video-note">max 200 MB</span>), or both.</p>
+          <form id="announcement-form" class="form-grid">
+            <div class="field">
+              <label for="announcement-sport">Sport Portion</label>
+              <select id="announcement-sport" class="select" required></select>
+            </div>
+            <div class="field">
+              <label for="announcement-text">Decree Text</label>
+              <textarea id="announcement-text" class="textarea" maxlength="2000" placeholder="Speak to the arenas of Olympus..."></textarea>
+            </div>
+            <div class="field">
+              <label for="announcement-video">Attach Video (Optional, video/*)</label>
+              <input id="announcement-video" class="input" type="file" accept="video/*" />
+            </div>
+            <div id="announcement-progress-wrap" class="progress-wrap">
+              <div class="progress-bar-track">
+                <div id="announcement-progress-fill" class="progress-bar-fill"></div>
+              </div>
+              <div id="announcement-progress-label" class="progress-label">Uploading... 0%</div>
+            </div>
+            <div>
+              <button id="announcement-submit-btn" type="submit" class="btn btn--gold">Publish Decree</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="tablet">
+          <h3 class="auth-title">Published Decrees by Sport</h3>
+          <div id="admin-announcement-sport-tabs" class="sport-tabs"></div>
+          <div id="admin-announcements-list" class="admin-list"></div>
+        </div>
+      </div>
+
+      <!-- TAB: ADMINS & SETTINGS -->
+      <div id="tab-settings" class="tab-panel admin-stack hidden">
+        <div class="tablet">
+          <h2 class="auth-title">Tournament Header Subtitle</h2>
+          <form id="subtitle-form" class="form-grid">
+            <div class="field">
+              <label for="subtitle-input">Header Subtitle Text</label>
+              <input id="subtitle-input" class="input" type="text" maxlength="120" required />
+            </div>
+            <div>
+              <button type="submit" class="btn btn--gold">Update Subtitle</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="tablet">
+          <h2 class="auth-title">Change Your Password</h2>
+          <form id="password-form" class="form-grid">
+            <div class="field">
+              <label for="current-password">Current Password</label>
+              <input id="current-password" class="input" type="password" required autocomplete="current-password" />
+            </div>
+            <div class="form-row-2">
+              <div class="field">
+                <label for="new-password">New Password (min 8 chars)</label>
+                <input id="new-password" class="input" type="password" minlength="8" maxlength="128" required autocomplete="new-password" />
+              </div>
+              <div class="field">
+                <label for="confirm-new-password">Confirm New Password</label>
+                <input id="confirm-new-password" class="input" type="password" minlength="8" maxlength="128" required autocomplete="new-password" />
+              </div>
+            </div>
+            <div>
+              <button type="submit" class="btn btn--gold">Update Password</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="tablet">
+          <h2 class="auth-title">Add New Admin</h2>
+          <form id="add-admin-form" class="form-grid">
+            <div class="form-row-2">
+              <div class="field">
+                <label for="new-admin-username">Username (min 3 chars)</label>
+                <input id="new-admin-username" class="input" type="text" minlength="3" maxlength="40" required />
+              </div>
+              <div class="field">
+                <label for="new-admin-password">Password (min 8 chars)</label>
+                <input id="new-admin-password" class="input" type="password" minlength="8" maxlength="128" required />
+              </div>
+            </div>
+            <div>
+              <button type="submit" class="btn btn--gold">Create Admin</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="tablet">
+          <h3 class="auth-title">Council of Admins</h3>
+          <div id="admin-users-list" class="admin-list"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="#d4af37" aria-hidden="true">
+      <path d="M5 17c-2-2.8-2.4-6.4-1-9.6 1.1 1.4 2 2.9 2.3 4.6.5-2 .3-4.1-.7-5.9 2 .8 3.5 2.4 4.1 4.4.4-1.7.1-3.5-.8-5 1.8.8 3.1 2.5 3.4 4.5.3-2 1.6-3.7 3.4-4.5-.9 1.5-1.2 3.3-.8 5 .6-2 2.1-3.6 4.1-4.4-1 1.8-1.2 3.9-.7 5.9.3-1.7 1.2-3.2 2.3-4.6 1.4 3.2 1 6.8-1 9.6-1.4 1.9-3.6 3.1-6 3.4v1.6h3v2H8v-2h3v-1.6c-2.4-.3-4.6-1.5-6-3.4z"/>
+    </svg>
+    <span>GRUDGE '27 · May the gods favour the bold.</span>
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="#d4af37" aria-hidden="true">
+      <path d="M5 17c-2-2.8-2.4-6.4-1-9.6 1.1 1.4 2 2.9 2.3 4.6.5-2 .3-4.1-.7-5.9 2 .8 3.5 2.4 4.1 4.4.4-1.7.1-3.5-.8-5 1.8.8 3.1 2.5 3.4 4.5.3-2 1.6-3.7 3.4-4.5-.9 1.5-1.2 3.3-.8 5 .6-2 2.1-3.6 4.1-4.4-1 1.8-1.2 3.9-.7 5.9.3-1.7 1.2-3.2 2.3-4.6 1.4 3.2 1 6.8-1 9.6-1.4 1.9-3.6 3.1-6 3.4v1.6h3v2H8v-2h3v-1.6c-2.4-.3-4.6-1.5-6-3.4z"/>
+    </svg>
+  </footer>
+
+  <script src="/common.js"></script>
+  <script src="/admin.js"></script>
+</body>
+</html>
