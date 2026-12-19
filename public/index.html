@@ -88,6 +88,7 @@
       <a href="#heading-fixtures" class="olympus-nav-link">Groups &amp; Fixtures</a>
       <a href="#heading-matches" class="olympus-nav-link">Battles</a>
       <a href="#heading-teams" class="olympus-nav-link">Houses &amp; Squads</a>
+      <a href="#heading-wheel" class="olympus-nav-link">Wheel of Fate</a>
     </div>
   </nav>
 
@@ -180,6 +181,66 @@
       <div class="greek-key-divider" aria-hidden="true"></div>
       <div id="teams-container">
         <div class="tablet empty-state">Loading squads...</div>
+      </div>
+    </section>
+
+    <!-- WHEEL OF FORTUNE (PUBLIC VIEW ONLY) -->
+    <section class="section" aria-labelledby="heading-wheel">
+      <div class="section-header">
+        <span class="section-icon" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="9"/>
+            <circle cx="12" cy="12" r="2.5"/>
+            <path d="M12 3v6.5M12 14.5V21M3 12h6.5M14.5 12H21"/>
+          </svg>
+        </span>
+        <h2 id="heading-wheel" class="section-title">Wheel of Fate</h2>
+      </div>
+      <div class="greek-key-divider" aria-hidden="true"></div>
+
+      <div class="tablet wheel-oracle-layout">
+        <div class="wheel-stage">
+          <div class="wheel-pointer" aria-hidden="true">
+            <svg width="34" height="34" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 22L4 5h16z"/>
+            </svg>
+          </div>
+          <button
+            id="olympus-wheel-btn"
+            type="button"
+            class="wheel-click-target"
+            aria-label="Spin the Wheel of Fate to select a game"
+            title="Click the wheel to spin"
+          >
+            <svg id="olympus-wheel-svg" class="wheel-svg" viewBox="-170 -170 340 340" aria-hidden="true"></svg>
+            <span class="wheel-center-hub" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M13 2L4 14h7l-1 8 10-12h-7z"/>
+              </svg>
+              <span id="wheel-hub-text">SPIN</span>
+            </span>
+          </button>
+        </div>
+
+        <div class="wheel-info-panel">
+          <div class="wheel-status-row">
+            <span class="sport-badge" id="wheel-remaining-badge">7 / 7 Games Remaining</span>
+            <button id="wheel-reset-btn" type="button" class="btn btn--ghost btn--sm">Reset Wheel</button>
+          </div>
+
+          <div id="wheel-result-box" class="wheel-result-box">
+            <div class="wheel-result-kicker">Oracle of Olympus</div>
+            <div class="wheel-result-title">Click the Wheel to Draw a Game</div>
+            <p class="wheel-result-sub">Each spin selects 1 of the 7 sports and removes it from the wheel until reset.</p>
+          </div>
+
+          <div>
+            <div class="role-label" style="margin-bottom:0.45rem;">Drawn Games Order</div>
+            <div id="wheel-drawn-list" class="wheel-drawn-list">
+              <span class="squad-cap-note" style="font-style:italic;">No games drawn yet.</span>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
   </main>

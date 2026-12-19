@@ -358,6 +358,220 @@
     }
   }
 
+  // ==========================================================================
+  // WHEEL OF FATE (PUBLIC VIEW ONLY — 7 GAMES, REMOVE ON SELECT, RESET BUTTON)
+  // ==========================================================================
+  const wheelBtnEl = document.getElementById('olympus-wheel-btn');
+  const wheelSvgEl = document.getElementById('olympus-wheel-svg');
+  const wheelHubTextEl = document.getElementById('wheel-hub-text');
+  const wheelRemainingBadgeEl = document.getElementById('wheel-remaining-badge');
+  const wheelResetBtnEl = document.getElementById('wheel-reset-btn');
+  const wheelResultBoxEl = document.getElementById('wheel-result-box');
+  const wheelDrawnListEl = document.getElementById('wheel-drawn-list');
+
+  const WHEEL_PALETTE = [
+    '#141f42',
+    '#4d1219',
+    '#112c4d',
+    '#382811',
+    '#1a254d',
+    '#5e161d',
+    '#153459',
+  ];
+
+  let wheelRemaining = [...SPORTS];
+  let wheelDrawn = [];
+  let wheelSpinning = false;
+  let wheelRotation = 0;
+
+  function polarToCartesian(radius, angleDeg) {
+    const rad = ((angleDeg - 90) * Math.PI) / 180;
+    return {
+      x: radius * Math.cos(rad),
+      y: radius * Math.sin(rad),
+    };
+  }
+
+  function renderWheelSvg() {
+    if (!wheelSvgEl) return;
+    const n = wheelRemaining.length;
+    const radius = 158;
+
+    if (n === 0) {
+      wheelSvgEl.innerHTML = `
+        <circle cx="0" cy="0" r="${radius}" fill="#0a0e1d" stroke="#d4af37" stroke-width="3" />
+        <text x="0" y="-4" text-anchor="middle" fill="#f5d76e" font-family="Cinzel, serif" font-size="13" font-weight="700">ALL 7 DRAWN</text>
+        <text x="0" y="16" text-anchor="middle" fill="#b8b2a4" font-family="Inter, sans-serif" font-size="10">Click Reset Wheel</text>
+      `;
+      wheelBtnEl.disabled = true;
+      wheelHubTextEl.textContent = 'DONE';
+      return;
+    }
+
+    wheelBtnEl.disabled = false;
+    wheelHubTextEl.textContent = wheelSpinning ? '...' : 'SPIN';
+
+    if (n === 1) {
+      const only = wheelRemaining[0];
+      wheelSvgEl.innerHTML = `
+        <circle cx="0" cy="0" r="${radius}" fill="${WHEEL_PALETTE[0]}" stroke="#d4af37" stroke-width="3" />
+        <circle cx="0" cy="0" r="${radius - 8}" fill="none" stroke="rgba(245,215,110,0.3)" stroke-width="1" />
+        <text x="0" y="-58" text-anchor="middle" fill="#f3efe6" font-family="Cinzel, serif" font-size="15" font-weight="700">${escapeHtml(
+          only.label
+        )}</text>
+      `;
+      return;
+    }
+
+    const sliceDeg = 360 / n;
+    const slicesMarkup = wheelRemaining
+      .map((sport, i) => {
+        const startDeg = i * sliceDeg;
+        const endDeg = (i + 1) * sliceDeg;
+        const midDeg = startDeg + sliceDeg / 2;
+        const p1 = polarToCartesian(radius, startDeg);
+        const p2 = polarToCartesian(radius, endDeg);
+        const largeArc = sliceDeg > 180 ? 1 : 0;
+        const fill = WHEEL_PALETTE[i % WHEEL_PALETTE.length];
+        const pathData = `M 0 0 L ${p1.x.toFixed(2)} ${p1.y.toFixed(2)} A ${radius} ${radius} 0 ${largeArc} 1 ${p2.x.toFixed(
+          2
+        )} ${p2.y.toFixed(2)} Z`;
+
+        const textRadius = radius * 0.64;
+        const labelPos = polarToCartesian(textRadius, midDeg);
+        const textRotate = midDeg - 90;
+
+        return `
+          <path d="${pathData}" fill="${fill}" stroke="#d4af37" stroke-width="2" />
+          <text
+            x="${labelPos.x.toFixed(2)}"
+            y="${labelPos.y.toFixed(2)}"
+            fill="#f5efe2"
+            font-family="Cinzel, serif"
+            font-size="${n >= 6 ? '11' : '12.5'}"
+            font-weight="700"
+            text-anchor="middle"
+            dominant-baseline="central"
+            transform="rotate(${textRotate.toFixed(2)} ${labelPos.x.toFixed(2)} ${labelPos.y.toFixed(2)})"
+          >${escapeHtml(sport.label)}</text>
+        `;
+      })
+      .join('');
+
+    // Decorative outer gold ring & studs
+    const studs = Array.from({ length: 14 }, (_, idx) => {
+      const pt = polarToCartesian(radius - 5, idx * (360 / 14));
+      return `<circle cx="${pt.x.toFixed(2)}" cy="${pt.y.toFixed(2)}" r="2.2" fill="#f5d76e" opacity="0.85" />`;
+    }).join('');
+
+    wheelSvgEl.innerHTML = `
+      ${slicesMarkup}
+      <circle cx="0" cy="0" r="${radius}" fill="none" stroke="#f5d76e" stroke-width="3.5" />
+      ${studs}
+    `;
+  }
+
+  function renderWheelStatus() {
+    if (!wheelRemainingBadgeEl || !wheelDrawnListEl) return;
+    wheelRemainingBadgeEl.textContent = `${wheelRemaining.length} / ${SPORTS.length} Games Remaining`;
+
+    if (wheelDrawn.length === 0) {
+      wheelDrawnListEl.innerHTML =
+        '<span class="squad-cap-note" style="font-style:italic;">No games drawn yet.</span>';
+      return;
+    }
+
+    wheelDrawnListEl.innerHTML = wheelDrawn
+      .map(
+        (s, idx) => `
+          <span class="wheel-drawn-chip">
+            <span class="group-seed">#${idx + 1}</span>
+            ${getSportIconSvg(s.id)}
+            <span>${escapeHtml(s.label)}</span>
+          </span>
+        `
+      )
+      .join('');
+  }
+
+  function spinWheel() {
+    if (wheelSpinning || wheelRemaining.length === 0 || !wheelSvgEl) return;
+
+    wheelSpinning = true;
+    wheelHubTextEl.textContent = '...';
+    const n = wheelRemaining.length;
+    const chosenIndex = Math.floor(Math.random() * n);
+    const chosenSport = wheelRemaining[chosenIndex];
+
+    const sliceDeg = 360 / n;
+    const centerDeg = (chosenIndex + 0.5) * sliceDeg;
+    const jitter = (Math.random() - 0.5) * sliceDeg * 0.45;
+    const targetMod = ((360 - centerDeg + jitter) % 360 + 360) % 360;
+    const currentMod = ((wheelRotation % 360) + 360) % 360;
+    const delta = (targetMod - currentMod + 360) % 360;
+
+    wheelRotation += 5 * 360 + delta;
+    wheelSvgEl.classList.remove('no-transition');
+    wheelSvgEl.style.transform = `rotate(${wheelRotation}deg)`;
+
+    setTimeout(() => {
+      wheelDrawn.push(chosenSport);
+      wheelRemaining = wheelRemaining.filter((s) => s.id !== chosenSport.id);
+      wheelSpinning = false;
+
+      if (wheelResultBoxEl) {
+        wheelResultBoxEl.classList.add('is-revealed');
+        wheelResultBoxEl.innerHTML = `
+          <div class="wheel-result-kicker">Drawn #${wheelDrawn.length} of ${SPORTS.length}</div>
+          <div class="wheel-result-title">
+            ${getSportIconSvg(chosenSport.id)}
+            <span>${escapeHtml(chosenSport.label)}</span>
+          </div>
+          <p class="wheel-result-sub">
+            ${
+              wheelRemaining.length > 0
+                ? `${escapeHtml(chosenSport.label)} has been removed from the wheel. Click the wheel to draw the next game.`
+                : 'All 7 games have been drawn! Click Reset Wheel to spin again.'
+            }
+          </p>
+        `;
+      }
+
+      // Snap rotation back to 0 without animation and redraw remaining slices
+      wheelRotation = 0;
+      wheelSvgEl.classList.add('no-transition');
+      wheelSvgEl.style.transform = 'rotate(0deg)';
+      renderWheelSvg();
+      renderWheelStatus();
+    }, 3450);
+  }
+
+  function resetWheel() {
+    if (wheelSpinning || !wheelSvgEl) return;
+    wheelRemaining = [...SPORTS];
+    wheelDrawn = [];
+    wheelRotation = 0;
+    wheelSvgEl.classList.add('no-transition');
+    wheelSvgEl.style.transform = 'rotate(0deg)';
+    if (wheelResultBoxEl) {
+      wheelResultBoxEl.classList.remove('is-revealed');
+      wheelResultBoxEl.innerHTML = `
+        <div class="wheel-result-kicker">Oracle of Olympus</div>
+        <div class="wheel-result-title">Click the Wheel to Draw a Game</div>
+        <p class="wheel-result-sub">Each spin selects 1 of the 7 sports and removes it from the wheel until reset.</p>
+      `;
+    }
+    renderWheelSvg();
+    renderWheelStatus();
+  }
+
+  if (wheelBtnEl && wheelResetBtnEl) {
+    wheelBtnEl.addEventListener('click', spinWheel);
+    wheelResetBtnEl.addEventListener('click', resetWheel);
+    renderWheelSvg();
+    renderWheelStatus();
+  }
+
   fetchAndRender();
   setInterval(fetchAndRender, 15000);
 })();
